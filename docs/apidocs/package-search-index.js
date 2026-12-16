@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"es.vereda.allpoket"},{"l":"es.vereda.allpoket.controllers"},{"l":"es.vereda.allpoket.models"},{"l":"es.vereda.allpoket.repositories"},{"l":"es.vereda.allpoket.viewModels"},{"l":"es.vereda.allpoket.views"}];updateSearchResults();

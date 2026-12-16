@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+  Pantalla "Mazos" (2 de 2): crear / editar un mazo.
+    IZQUIERDA: nombre y cartas del mazo (los huecos libres muestran el reverso), Guardar / Cancelar.
+    DERECHA:   buscador de cartas; pulsar una carta la añade al mazo.
+  La lista de mazos está en deck-list-view.fxml.
+-->
+<HBox spacing="16.0" stylesheets="@../styles/main.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.vereda.allpoket.controllers.DecksController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="6.0" />
+    </padding>
+
+    <!-- IZQUIERDA: nombre, cartas del mazo, Guardar / Cancelar -->
+    <VBox maxWidth="340.0" minWidth="340.0" prefWidth="340.0" spacing="6.0">
+        <Label styleClass="muted" text="Pulsa una carta del mazo para quitarla." wrapText="true" />
+        <VBox styleClass="deck-editor" VBox.vgrow="ALWAYS">
+            <HBox styleClass="deck-editor-top">
+                <TextField fx:id="deckNameField" accessibleText="Nombre del mazo" promptText="Nombre del mazo" HBox.hgrow="ALWAYS" />
+                <!-- Cartas en el mazo / máximo -->
+                <Label fx:id="deckCountLabel" styleClass="deck-count" />
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll">
+                    <TilePane fx:id="deckCardsGrid" hgap="4.0" prefColumns="4" vgap="4.0">
+                        <padding>
+                            <Insets bottom="6.0" left="6.0" right="6.0" top="6.0" />
+                        </padding>
+                    </TilePane>
+                </ScrollPane>
+                <!-- Solo se ve cuando el mazo no tiene cartas -->
+                <Label fx:id="emptyDeckLabel" styleClass="empty-deck-hint" text="Pulsa una carta del selector para añadirla al mazo." textAlignment="CENTER" wrapText="true" maxWidth="240.0" mouseTransparent="true" />
+            </StackPane>
+            <HBox>
+                <!-- mismo prefWidth + hgrow: los dos botones se reparten el ancho a partes iguales -->
+                <Button contentDisplay="RIGHT" graphicTextGap="14.0" maxWidth="Infinity" onAction="#onSaveDeck" prefWidth="100.0" styleClass="save-button, editor-button" text="Guardar" HBox.hgrow="ALWAYS">
+                    <graphic>
+                        <SVGPath content="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" scaleX="1.4" scaleY="1.4" styleClass="icon-dark" />
+                    </graphic>
+                </Button>
+                <Button contentDisplay="RIGHT" graphicTextGap="14.0" maxWidth="Infinity" onAction="#onCancelEdit" prefWidth="100.0" styleClass="danger-button, editor-button" text="Cancelar" HBox.hgrow="ALWAYS">
+                    <graphic>
+                        <SVGPath content="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" scaleX="1.3" scaleY="1.3" styleClass="icon" />
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- DERECHA: buscador de cartas (pulsa una carta para añadirla al mazo) -->
+    <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+             <TextField fx:id="searchField" accessibleText="Buscar carta por nombre" promptText="Buscar carta por nombre" HBox.hgrow="ALWAYS" />
+            <Button onAction="#onClearSearch" text="Borrar" />
+            <ComboBox fx:id="sortCombo" accessibleText="Ordenar por" />
+            <Button fx:id="sortDirectionButton" onAction="#onToggleSortDirection" styleClass="sort-direction" />
+        </HBox>
+        <ScrollPane fx:id="selectorScroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+            <TilePane fx:id="selectorGrid" alignment="TOP_CENTER" hgap="6.0" prefTileWidth="135.0" vgap="6.0" />
+        </ScrollPane>
+    </VBox>
+</HBox>

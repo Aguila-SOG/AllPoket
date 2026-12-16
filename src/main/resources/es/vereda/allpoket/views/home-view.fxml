@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+  Pantalla de inicio. Izquierda: bienvenida (ocupa todo el sitio libre; su letra crece con la ventana,
+  ver HomeController). Derecha: noticias, siempre pegadas al borde derecho.
+-->
+
+<HBox spacing="12.0" stylesheets="@../styles/main.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.vereda.allpoket.controllers.HomeController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+   <!-- hgrow ALWAYS: la bienvenida se queda con todo el ancho libre y empuja las noticias a la derecha -->
+   <VBox fx:id="welcomeBox" alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" minWidth="350.0" spacing="8.0" HBox.hgrow="ALWAYS">
+      <children>
+         <ImageView fx:id="logo" fitHeight="150.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../Imgs/LogotipoALLPOKET.png" />
+            </image></ImageView>
+          <!-- Título en dos colores, como en el mockup: negro + "All Poket" en rojo + negro -->
+          <TextFlow fx:id="welcomeTitle" styleClass="welcome-title" textAlignment="CENTER">
+             <children>
+                <Text text="¡Bienvenido a " />
+                <Text styleClass="welcome-title-red" text="All Poket" />
+                <Text text="!" />
+             </children>
+          </TextFlow>
+          <Label fx:id="welcomeText" text="Aquí encontrarás las cartas de Pokémon TCG Pocket. Mira todas las cartas en la pantalla Cartas y crea tus mazos en la pantalla Mazos." textAlignment="CENTER" wrapText="true" />
+      </children>
+   </VBox>
+
+   <!-- ===== NOTICIAS: cabecera roja + lista de noticias dentro de un ScrollPane ===== -->
+   <VBox maxWidth="425.0" minWidth="425.0" styleClass="news-panel">
+      <children>
+         <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="news-header">
+            <children>
+               <!-- icono de periódico -->
+               <SVGPath content="M4 4h13v15a1 1 0 0 0 1 1H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zm15 4h2v10a2 2 0 0 1-2 2 1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM6 7v4h4V7H6zm6 0v1h3V7h-3zm0 3v1h3v-1h-3zM6 13v1h9v-1H6zm0 3v1h9v-1H6z" scaleX="1.4" scaleY="1.4" styleClass="icon" />
+               <Label styleClass="news-title" text="Noticias" />
+            </children>
+         </HBox>
+
+         <ScrollPane fx:id="newsScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="news-scroll" VBox.vgrow="ALWAYS">
+            <content>
+               <!-- HomeController ajusta cada imagen al ancho de su noticia -->
+               <VBox fx:id="newsList" spacing="10.0">
+                  <padding>
+                     <Insets bottom="6.0" left="6.0" right="6.0" top="8.0" />
+                  </padding>
+                  <children>
+
+                     <!-- Noticia 1 -->
+                     <VBox alignment="CENTER" styleClass="news-item">
+                        <children>
+                           <HBox alignment="CENTER_LEFT" styleClass="news-item-header">
+                              <children>
+                                 <Label maxWidth="Infinity" styleClass="news-item-title" text="Vee Vee! Eevee mision" HBox.hgrow="ALWAYS" />
+                                 <Label styleClass="news-date" text="20 nov - 15 dic" />
+                              </children>
+                           </HBox>
+                           <ImageView preserveRatio="true" smooth="true">
+                              <image>
+                                 <Image url="@../Imgs/noticias/vee-vee-eevee-missions-underway_png.png" />
+                              </image>
+                           </ImageView>
+                           <Label maxWidth="Infinity" styleClass="news-text" text="Consigue paquetes especiales de Eevee —que incluyen Eevee y sus evoluciones poco comunes— y sobres de expansión de «Eevee Grove» mediante este evento de inicio de sesión." wrapText="true" />
+                        </children>
+                     </VBox>
+
+                     <!-- Noticia 2 -->
+                     <VBox alignment="CENTER" styleClass="news-item">
+                        <children>
+                           <HBox alignment="CENTER" styleClass="news-item-header">
+                              <children>
+                                 <Label maxWidth="Infinity" styleClass="news-item-title" text="Promo Pack C Series Vol. 1" HBox.hgrow="ALWAYS" />
+                                 <Label styleClass="news-date" text="18 nov - 9 dic" />
+                              </children>
+                           </HBox>
+                           <ImageView preserveRatio="true" smooth="true">
+                              <image>
+                                 <Image url="@../Imgs/noticias/promo-pack-c-series-vol-1_webp.png" />
+                              </image>
+                           </ImageView>
+                           <Label maxWidth="Infinity" styleClass="news-text" text="Las misiones diarias han sido renovadas para permitir la obtención de sobres de la serie «Promo Pack C vol. 1»." wrapText="true" />
+                        </children>
+                     </VBox>
+
+                     <!-- Noticia 3 -->
+                     <VBox alignment="CENTER" styleClass="news-item">
+                        <children>
+                           <HBox alignment="CENTER_LEFT" styleClass="news-item-header">
+                              <children>
+                                 <Label maxWidth="Infinity" styleClass="news-item-title" text="Semana de bonificación " HBox.hgrow="ALWAYS" />
+                                 <Label styleClass="news-date" text="14 nov - 21 nov" />
+                              </children>
+                           </HBox>
+                           <ImageView preserveRatio="true" smooth="true">
+                              <image>
+                                 <Image url="@../Imgs/noticias/bonus-week_png.png" />
+                              </image>
+                           </ImageView>
+                           <Label maxWidth="Infinity" styleClass="news-text" text="¡Inicia sesión durante una semana y consigue sobres de cartas!" wrapText="true" />
+                        </children>
+                     </VBox>
+
+                  </children>
+               </VBox>
+            </content>
+         </ScrollPane>
+      </children>
+   </VBox>
+</HBox>

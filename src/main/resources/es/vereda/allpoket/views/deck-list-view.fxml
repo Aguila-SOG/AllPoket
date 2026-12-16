@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<!--
+  Pantalla "Mazos" (1 de 2): la lista de mazos.
+    - Pulsar un mazo lo abre en el editor (decks-view.fxml).
+    - La ficha "+" (la pone el controlador al final de la lista) crea un mazo nuevo.
+    - La papelera activa el modo borrar: pulsar un mazo lo borra tras confirmar.
+-->
+<StackPane stylesheets="@../styles/main.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.vereda.allpoket.controllers.DeckListController">
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll">
+        <!-- SIEMPRE 3 columnas iguales: mismo prefWidth + hgrow = se reparten el ancho a partes iguales -->
+        <GridPane fx:id="decksGrid" hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0" />
+            </columnConstraints>
+            <padding>
+                <Insets bottom="90.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </GridPane>
+    </ScrollPane>
+    <!-- Papelera: activa el modo borrar -->
+    <Button fx:id="deleteModeButton" onAction="#onToggleDeleteMode" styleClass="trash-button" StackPane.alignment="BOTTOM_RIGHT">
+        <graphic>
+            <SVGPath content="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" scaleX="2.2" scaleY="2.2" styleClass="icon" />
+        </graphic>
+        <StackPane.margin>
+            <Insets bottom="16.0" right="16.0" />
+        </StackPane.margin>
+    </Button>
+</StackPane>

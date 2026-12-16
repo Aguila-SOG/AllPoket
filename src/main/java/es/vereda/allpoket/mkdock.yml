@@ -1,0 +1,44 @@
+# Datos del sitio
+site_name: AllPoket
+site_description: Aplicación de JavaFX para gestionar cartas de pokemon poket.
+site_author: Sergi
+copyright: IES La Vereda, 2026
+use_directory_urls: false
+
+# Apariencia
+theme:
+  name: material
+  language: es
+  palette:
+    - schema: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Cambiar modo oscuro
+    - schema: sacale
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar modo claro
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Inicio: index.md
+  - Usuario:
+      - Guia rapida: guia-rapida.md
+      - Manual: manual.md
+      - Preguntas frecuentes: faq.md
+  - Instalacion: instalacion.md
+  - Desarrollo:
+      - Arquitectura: arquitetura.md
+      - Referencia API: api/index.html
+
+markdown_extension:
+  - admonition
+  - pymdownx.details
+  - tables

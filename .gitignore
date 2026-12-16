@@ -1,0 +1,9 @@
+# Generado por Maven (compilación y Javadoc)
+target/
+# Generado por Zensical/MkDocs
+site/
+# Entorno virtual de Python
+.venv/
+# Nota: docs/apidocs/ SÍ se sube al repositorio, para que la Referencia API
+# se vea en el sitio sin tener que ejecutar Maven. Se regenera con
+# mvn javadoc:javadoc y copiando target/reports/apidocs a docs/apidocs.

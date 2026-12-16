@@ -12,19 +12,34 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextFlow;
 
 /**
- * VISTA de la pantalla de inicio (home-view.fxml). Solo ajusta tamaños:
- *   - el logo, el título y la descripción de bienvenida crecen o encogen con el ancho de la ventana;
- *   - las imágenes de las noticias ocupan todo el ancho de su noticia.
+ * Vista de la pantalla de Inicio ({@code home-view.fxml}): bienvenida y noticias.
+ * <p>
+ * No usa el ViewModel porque no tiene datos ni acciones. Solo ajusta tamaños:
+ * <ul>
+ *   <li>el logo, el título y la descripción de bienvenida crecen o encogen con
+ *       el ancho de la ventana;</li>
+ *   <li>las imágenes de las noticias ocupan todo el ancho de su noticia.</li>
+ * </ul>
+ *
+ * @author Sergi
+ * @version 1.0
  */
 public class HomeController {
 
+    /** Zona de bienvenida (izquierda). */
     @FXML private VBox welcomeBox;
+    /** Logotipo de All Poket. */
     @FXML private ImageView logo;
+    /** Título "¡Bienvenido a All Poket!", en dos colores. */
     @FXML private TextFlow welcomeTitle;
+    /** Texto de bienvenida. */
     @FXML private Label welcomeText;
+    /** Barra de desplazamiento de las noticias. */
     @FXML private ScrollPane newsScroll;
+    /** Lista de noticias (derecha). */
     @FXML private VBox newsList;
 
+    /** Crea los bindings de tamaño. FXML lo llama al cargar la vista. */
     @FXML
     private void initialize() {
         // Tamaño proporcional al ancho de la zona de bienvenida, con un mínimo y un máximo para que nunca
@@ -57,7 +72,14 @@ public class HomeController {
         }
     }
 
-    /** El valor, pero nunca por debajo de min ni por encima de max. */
+    /**
+     * El valor, pero nunca por debajo de min ni por encima de max.
+     *
+     * @param value valor que se limita
+     * @param min   mínimo
+     * @param max   máximo
+     * @return un binding que se recalcula cuando cambia {@code value}
+     */
     private static DoubleBinding clamp(DoubleBinding value, double min, double max) {
         return Bindings.createDoubleBinding(() -> Math.max(min, Math.min(max, value.get())), value);
     }

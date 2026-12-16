@@ -13,27 +13,52 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 /**
- * VISTA de la lista de mazos (deck-list-view.fxml): SOLO conecta los controles con el ViewModel.
- * Pulsar un mazo lo abre en el editor; la ficha "+" crea uno nuevo; la papelera activa el modo borrar.
+ * Vista de la lista de mazos ({@code deck-list-view.fxml}): SOLO conecta los
+ * controles con el ViewModel.
+ * <p>
+ * Muestra una ficha por mazo, 3 por fila, con sus dos primeras cartas y su
+ * nombre. Pulsar un mazo lo abre en el editor; la ficha "+" crea uno nuevo;
+ * la papelera activa el modo borrar, en el que pulsar un mazo lo borra tras
+ * pedir confirmación.
+ *
+ * @author Sergi
+ * @version 1.0
+ * @see AllPoketViewModel
+ * @see DecksController
  */
 public class DeckListController {
 
     /** Columnas de la lista (deben coincidir con las ColumnConstraints del FXML) y ancho de las cartas de la portada. */
     private static final int COLUMNS = 3;
+    /** Ancho de cada carta de la portada de un mazo. */
     private static final double COVER_CARD_WIDTH = 110;
+    /** Alto de la franja con el nombre del mazo. */
     private static final double NAME_BAR_HEIGHT = 40;
     /** Alto de una ficha: portada (alto de una carta + margen) + franja del nombre. */
     private static final double TILE_HEIGHT = CardGraphics.heightFor(COVER_CARD_WIDTH) + 20 + NAME_BAR_HEIGHT;
 
+    /** Rejilla de fichas de mazos. */
     @FXML private GridPane decksGrid;
+    /** Botón de la papelera (modo borrar). */
     @FXML private Button deleteModeButton;
 
+    /** ViewModel compartido. */
     private final AllPoketViewModel vm;
 
+    /**
+     * Crea el controlador. Lo llama la fábrica de controladores de
+     * {@link es.vereda.allpoket.App} al cargar el FXML.
+     *
+     * @param vm ViewModel compartido
+     */
     public DeckListController(AllPoketViewModel vm) {
         this.vm = vm;
     }
 
+    /**
+     * Dibuja los mazos y prepara la papelera. Los mazos se vuelven a dibujar
+     * cada vez que cambia la lista o el modo borrar. FXML lo llama al cargar la vista.
+     */
     @FXML
     private void initialize() {
         vm.getDecks().addListener((ListChangeListener<Deck>) change -> drawDecks());
@@ -96,7 +121,11 @@ public class DeckListController {
         addToGrid(add);
     }
 
-    /** Coloca la ficha en la siguiente casilla libre: de izquierda a derecha, 3 por fila. */
+    /**
+     * Coloca la ficha en la siguiente casilla libre: de izquierda a derecha, 3 por fila.
+     *
+     * @param tile ficha que se coloca
+     */
     private void addToGrid(Node tile) {
         int i = decksGrid.getChildren().size();
         GridPane.setConstraints(tile, i % COLUMNS, i / COLUMNS);
@@ -107,6 +136,11 @@ public class DeckListController {
         decksGrid.getChildren().add(tile);
     }
 
+    /**
+     * Pulsar un mazo: lo abre en el editor o, en modo borrar, lo borra tras confirmar.
+     *
+     * @param deck mazo pulsado
+     */
     private void onDeckClicked(Deck deck) {
         if (!vm.deleteModeProperty().get()) {
             vm.editDeck(deck);
@@ -115,8 +149,16 @@ public class DeckListController {
         }
     }
 
+    /** Botón de la papelera. */
     @FXML private void onToggleDeleteMode() { vm.toggleDeleteMode(); }
 
+    /**
+     * Pide confirmación con un aviso. El botón por defecto es Cancelar, para
+     * que pulsar Intro por error no borre nada.
+     *
+     * @param text pregunta que se muestra
+     * @return {@code true} si el usuario pulsa Borrar
+     */
     private boolean confirm(String text) {
         ButtonType yes = new ButtonType("Borrar", ButtonBar.ButtonData.OK_DONE);
         ButtonType cancel = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);

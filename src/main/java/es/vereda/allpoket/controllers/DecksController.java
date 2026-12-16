@@ -12,33 +12,59 @@ import javafx.scene.layout.TilePane;
 import java.util.List;
 
 /**
- * VISTA del editor de mazos (decks-view.fxml): SOLO conecta los controles con el ViewModel.
- * Izquierda: nombre y cartas del mazo. Derecha: buscador de cartas (pulsar una la añade al mazo).
- * La lista de mazos es otra vista: deck-list-view.fxml (DeckListController).
+ * Vista del editor de mazos ({@code decks-view.fxml}): SOLO conecta los
+ * controles con el ViewModel.
+ * <p>
+ * Izquierda: nombre y cartas del mazo (pulsar una la quita). Derecha: buscador
+ * de cartas (pulsar una la añade al mazo). Los cambios se hacen sobre un
+ * borrador del ViewModel y no se guardan hasta pulsar Guardar.
+ * <p>
+ * La lista de mazos es otra vista: {@code deck-list-view.fxml} ({@link DeckListController}).
+ *
+ * @author Sergi
+ * @version 1.0
+ * @see AllPoketViewModel
  */
 public class DecksController {
 
     /** Ancho de las cartas del mazo (4 por fila). */
     private static final double DECK_CARD_WIDTH = 66;
 
+    /** Campo del nombre del mazo. */
     @FXML private TextField deckNameField;
+    /** Contador de cartas, por ejemplo "12/20". */
     @FXML private Label deckCountLabel;
+    /** Rejilla con las cartas del mazo. */
     @FXML private TilePane deckCardsGrid;
+    /** Texto de ayuda que se ve cuando el mazo está vacío. */
     @FXML private Label emptyDeckLabel;
 
     // Buscador de cartas
+    /** Buscador de cartas por nombre. */
     @FXML private TextField searchField;
+    /** Desplegable "Ordenar por". */
     @FXML private ComboBox<String> sortCombo;
+    /** Botón de la flecha que invierte el orden. */
     @FXML private Button sortDirectionButton;
+    /** Barra de desplazamiento del selector. */
     @FXML private ScrollPane selectorScroll;
+    /** Rejilla del selector de cartas. */
     @FXML private TilePane selectorGrid;
 
+    /** ViewModel compartido. */
     private final AllPoketViewModel vm;
 
+    /**
+     * Crea el controlador. Lo llama la fábrica de controladores de
+     * {@link es.vereda.allpoket.App} al cargar el FXML.
+     *
+     * @param vm ViewModel compartido
+     */
     public DecksController(AllPoketViewModel vm) {
         this.vm = vm;
     }
 
+    /** Enlaza los controles con el ViewModel. FXML lo llama al cargar la vista. */
     @FXML
     private void initialize() {
         // --- Mazo que se está creando / editando ---
@@ -61,7 +87,7 @@ public class DecksController {
         drawSelectorTiles();
     }
 
-    /** Las cartas del mazo (pulsar una la quita). */
+    /** Dibuja las cartas del mazo (pulsar una la quita). */
     private void drawDeckCards() {
         deckCardsGrid.getChildren().clear();
         List<Card> cards = vm.getDraftCards();
@@ -76,6 +102,12 @@ public class DecksController {
         }
     }
 
+    /**
+     * Si las cartas solo se añadieron al final, dibuja solo las nuevas; si no,
+     * vacía el selector y vuelve arriba.
+     *
+     * @param change cambio de la lista de cartas visibles
+     */
     private void onSelectorChanged(ListChangeListener.Change<? extends Card> change) {
         boolean onlyAppended = true;
         while (change.next()) {
@@ -90,6 +122,7 @@ public class DecksController {
         drawSelectorTiles();
     }
 
+    /** Dibuja las cartas del selector que todavía no tienen botón (pulsar una la añade al mazo). */
     private void drawSelectorTiles() {
         List<Card> shown = vm.getShownCards();
         for (int i = selectorGrid.getChildren().size(); i < shown.size(); i++) {
@@ -104,8 +137,15 @@ public class DecksController {
         }
     }
 
+    /** Botón Guardar. */
     @FXML private void onSaveDeck() { vm.saveDeck(); }
+
+    /** Botón Cancelar. */
     @FXML private void onCancelEdit() { vm.cancelEdit(); }
+
+    /** Botón de borrar la búsqueda. */
     @FXML private void onClearSearch() { vm.clearSearch(); }
+
+    /** Botón de la flecha de orden. */
     @FXML private void onToggleSortDirection() { vm.toggleSortDirection(); }
 }

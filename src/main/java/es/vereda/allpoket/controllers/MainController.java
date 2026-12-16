@@ -15,34 +15,65 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 /**
- * VISTA: el marco de la ventana (botones de la cabecera + avisos) y la zona donde se
- * muestra la pantalla actual (inicio / cartas / mazos). Cada pantalla se carga solo una vez.
+ * Vista del marco de la ventana ({@code main-view.fxml}): la cabecera con los
+ * botones Inicio, Cartas y Mazos, los avisos amarillos y la zona donde se
+ * muestra la pantalla actual.
+ * <p>
+ * Cada pantalla se carga solo una vez, la primera vez que se abre, y después
+ * se reutiliza. Así se conservan la búsqueda y la posición de la rejilla al
+ * cambiar de pantalla.
+ *
+ * @author Sergi
+ * @version 1.0
+ * @see AllPoketViewModel
  */
 public class MainController {
 
+    /** Botón Inicio de la cabecera. */
     @FXML private Button homeButton;
+    /** Botón Cartas de la cabecera. */
     @FXML private Button cardsButton;
+    /** Botón Mazos de la cabecera. */
     @FXML private Button decksButton;
+    /** Zona donde se coloca la pantalla actual. */
     @FXML private StackPane content;
+    /** Aviso amarillo de la cabecera. */
     @FXML private Label messageLabel;
 
     /** Tiempo que se ve un aviso antes de desaparecer. */
     private static final Duration NOTICE_TIME = Duration.seconds(4);
+    /** Temporizador que borra el aviso pasado {@link #NOTICE_TIME}. */
     private final PauseTransition hideNotice = new PauseTransition(NOTICE_TIME);
 
+    /** ViewModel compartido. */
     private final AllPoketViewModel vm;
+    /** Fábrica que crea los controladores de las pantallas que se cargan. */
     private final Callback<Class<?>, Object> controllerFactory;
 
+    /** Pantalla de Inicio, o {@code null} si aún no se ha abierto. */
     private Node homeView;
+    /** Pantalla de Cartas, o {@code null} si aún no se ha abierto. */
     private Node cardsView;
+    /** Lista de mazos, o {@code null} si aún no se ha abierto. */
     private Node deckListView;
+    /** Editor de mazos, o {@code null} si aún no se ha abierto. */
     private Node deckEditorView;
 
+    /**
+     * Crea el controlador.
+     *
+     * @param vm                ViewModel compartido
+     * @param controllerFactory fábrica de controladores para las pantallas que carga
+     */
     public MainController(AllPoketViewModel vm, Callback<Class<?>, Object> controllerFactory) {
         this.vm = vm;
         this.controllerFactory = controllerFactory;
     }
 
+    /**
+     * Enlaza los avisos con el ViewModel y muestra la pantalla de Inicio.
+     * FXML lo llama al cargar la vista.
+     */
     @FXML
     private void initialize() {
         // El aviso solo ocupa sitio cuando hay algo que decir; se borra solo pasados unos segundos.
@@ -60,6 +91,7 @@ public class MainController {
         onHome();
     }
 
+    /** Botón Inicio. */
     @FXML
     private void onHome() {
         if (homeView == null) {
@@ -68,6 +100,7 @@ public class MainController {
         show(homeView, homeButton);
     }
 
+    /** Botón Cartas. */
     @FXML
     private void onCards() {
         if (cardsView == null) {
@@ -92,6 +125,12 @@ public class MainController {
         }
     }
 
+    /**
+     * Muestra una pantalla y marca su botón de la cabecera como activo.
+     *
+     * @param view         pantalla que se muestra
+     * @param activeButton botón que se marca
+     */
     private void show(Node view, Button activeButton) {
         content.getChildren().setAll(view);
         for (Button b : new Button[]{homeButton, cardsButton, decksButton}) {
@@ -100,6 +139,13 @@ public class MainController {
         activeButton.getStyleClass().add("active-tab");
     }
 
+    /**
+     * Carga un FXML de la carpeta {@code views}.
+     *
+     * @param viewName nombre del fichero sin extensión, por ejemplo {@code "cards-view"}
+     * @return la raíz de la vista
+     * @throws UncheckedIOException si no se puede cargar el FXML
+     */
     private Node load(String viewName) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/es/vereda/allpoket/views/" + viewName + ".fxml"));
         loader.setControllerFactory(controllerFactory);

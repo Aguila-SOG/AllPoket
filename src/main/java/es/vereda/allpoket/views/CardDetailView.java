@@ -30,18 +30,37 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Ficha de una carta: nombre, PS y tipo arriba, y debajo la rareza; habilidades y ataques en cajas
- * con sus energías; y la retirada, la expansión y el ilustrador abajo. Solo construye nodos a partir de un Card: no tiene lógica.
+ * Ficha oscura con los datos de una carta, la que se ve a la derecha de la
+ * pantalla Cartas.
+ * <p>
+ * De arriba abajo: nombre, PS y tipo; la rareza; la categoría y la fase;
+ * habilidades y ataques en cajas con sus energías; el efecto (entrenadores);
+ * y la retirada, la expansión y el ilustrador. Solo construye nodos a partir
+ * de un {@link Card}: no tiene lógica. Es una clase de utilidades: no se crean
+ * objetos de ella.
+ *
+ * @author Sergi
+ * @version 1.0
+ * @see es.vereda.allpoket.controllers.CardsController
  */
 public final class CardDetailView {
 
+    /** Carpeta de recursos con los iconos de energía y rareza. */
     private static final String ICONS = "/es/vereda/allpoket/Imgs/";
     /** Imágenes de energía ya cargadas (vacío = no hay imagen para ese tipo; así no se busca otra vez). */
     private static final Map<String, Optional<Image>> ENERGY = new ConcurrentHashMap<>();
 
+    /** No se crean objetos: todos los métodos son estáticos. */
     private CardDetailView() {
     }
 
+    /**
+     * Construye la ficha de una carta. Las partes que la carta no tiene (por
+     * ejemplo, PS o ataques en un entrenador) no se dibujan.
+     *
+     * @param card carta completa
+     * @return el panel de la ficha
+     */
     public static Node build(Card card) {
         VBox panel = new VBox(12);
         panel.getStyleClass().add("detail-panel");
@@ -72,7 +91,12 @@ public final class CardDetailView {
 
     // ---- Partes de la ficha ----
 
-    /** Nombre a la izquierda; "PS 180" y el icono del tipo a la derecha. */
+    /**
+     * Cabecera: nombre a la izquierda; "PS 180" y el icono del tipo a la derecha.
+     *
+     * @param card la carta
+     * @return la fila de la cabecera
+     */
     private static Node header(Card card) {
         Label name = text(card.getName(), "detail-name");
         HBox row = new HBox(6, name, spacer());
@@ -99,7 +123,13 @@ public final class CardDetailView {
             "Cuatro Diamantes", "4rombos", "Una Estrella", "estrella", "Dos Estrellas", "2estrellas",
             "Tres Estrellas", "3estrellas", "One Shiny", "brillante", "Two Shiny", "2brillante", "Corona", "corona");
 
-    /** "Rareza" y su imagen, con el mismo estilo que la fila de "Retirada" (sin la línea de arriba). */
+    /**
+     * "Rareza" y su imagen, con el mismo estilo que la fila de "Retirada" (sin
+     * la línea de arriba). Si no hay imagen para esa rareza, se escribe con texto.
+     *
+     * @param rarity rareza tal y como la devuelve TCGdex
+     * @return la fila de la rareza
+     */
     private static Node rarity(String rarity) {
         HBox row = new HBox(5, text("Rareza", "detail-muted"));
         row.setAlignment(Pos.CENTER_LEFT);
@@ -126,6 +156,9 @@ public final class CardDetailView {
     /**
      * Las imágenes de rareza traen un fondo claro liso y mucho margen. Se quita el fondo (los píxeles
      * del mismo color que la esquina pasan a transparentes) y se recorta el margen sobrante.
+     *
+     * @param source imagen original
+     * @return la imagen limpia, o la original si no se puede leer
      */
     private static Image withoutBackground(Image source) {
         int w = (int) source.getWidth(), h = (int) source.getHeight();
@@ -155,7 +188,14 @@ public final class CardDetailView {
         return new WritableImage(clean.getPixelReader(), minX, minY, maxX - minX + 1, maxY - minY + 1);
     }
 
-    /** Mismo color, con un pequeño margen por la compresión de la imagen. */
+    /**
+     * Indica si dos colores son casi iguales, con un pequeño margen por la
+     * compresión de la imagen.
+     *
+     * @param a color en formato ARGB
+     * @param b color en formato ARGB
+     * @return {@code true} si cada componente difiere como mucho 18
+     */
     private static boolean isNear(int a, int b) {
         int tolerance = 18;
         return Math.abs(((a >> 16) & 0xFF) - ((b >> 16) & 0xFF)) <= tolerance
@@ -163,7 +203,13 @@ public final class CardDetailView {
                 && Math.abs((a & 0xFF) - (b & 0xFF)) <= tolerance;
     }
 
-    /** "Pokémon · Fase 2 · Evoluciona de Vibrava" / "Entrenador · Objeto" */
+    /**
+     * Subtítulo con la categoría y la fase, por ejemplo
+     * "Pokémon · Fase 2 · Evoluciona de Vibrava" o "Entrenador · Objeto".
+     *
+     * @param card la carta
+     * @return la etiqueta del subtítulo
+     */
     private static Node subtitle(Card card) {
         List<String> parts = new ArrayList<>();
         if (card.getCategory() != null) parts.add(card.getCategory());
@@ -173,6 +219,12 @@ public final class CardDetailView {
         return text(String.join(" · ", parts), "detail-muted");
     }
 
+    /**
+     * Caja de una habilidad: etiqueta, nombre y efecto.
+     *
+     * @param ability la habilidad
+     * @return la caja
+     */
     private static Node abilityBox(Ability ability) {
         Label tag = new Label(ability.getType() == null ? "HABILIDAD" : ability.getType().toUpperCase());
         tag.getStyleClass().add("detail-tag");
@@ -186,7 +238,13 @@ public final class CardDetailView {
         return box;
     }
 
-    /** Energías del coste + nombre del ataque a la izquierda, daño a la derecha y el efecto debajo. */
+    /**
+     * Caja de un ataque: energías del coste + nombre a la izquierda, daño a la
+     * derecha y el efecto debajo.
+     *
+     * @param attack el ataque
+     * @return la caja
+     */
     private static Node attackBox(Attack attack) {
         HBox top = new HBox(4);
         top.setAlignment(Pos.CENTER_LEFT);
@@ -209,7 +267,12 @@ public final class CardDetailView {
         return box;
     }
 
-    /** Línea separadora y "Retirada" con tantas energías incoloras como cueste. */
+    /**
+     * Línea separadora y "Retirada" con tantas energías incoloras como cueste.
+     *
+     * @param cost número de energías; 0 se muestra como "Gratis"
+     * @return la fila de la retirada
+     */
     private static Node retreat(int cost) {
         HBox row = new HBox(5, text("Retirada", "detail-muted"));
         row.setAlignment(Pos.CENTER_LEFT);
@@ -225,12 +288,25 @@ public final class CardDetailView {
 
     // ---- Piezas pequeñas ----
 
+    /**
+     * Caja con borde para una habilidad, un ataque o un efecto.
+     *
+     * @param first primer nodo de la caja
+     * @return la caja
+     */
     private static VBox box(Node first) {
         VBox box = new VBox(8, first);
         box.getStyleClass().add("detail-box");
         return box;
     }
 
+    /**
+     * Etiqueta de texto que se parte en varias líneas si no cabe.
+     *
+     * @param value      texto; {@code null} se muestra vacío
+     * @param styleClass clase CSS de {@code main.css}
+     * @return la etiqueta
+     */
     private static Label text(String value, String styleClass) {
         Label label = new Label(value == null ? "" : value);
         label.setWrapText(true);
@@ -242,9 +318,16 @@ public final class CardDetailView {
     private static final Map<String, String> ENERGY_CODES = Map.of(
             "G", "Planta", "R", "Fuego", "W", "Agua", "L", "Rayo", "P", "Psíquico",
             "F", "Lucha", "D", "Oscura", "M", "Metálica", "C", "Incolora", "N", "Dragón");
+    /** Expresión que encuentra los códigos de energía, por ejemplo {@code {R}}. */
     private static final Pattern ENERGY_CODE = Pattern.compile("\\{([A-Z])}");
 
-    /** Texto de un efecto, cambiando cada {X} por el icono de esa energía dentro del propio texto. */
+    /**
+     * Texto de un efecto, cambiando cada código de energía (como {@code {R}})
+     * por el icono de esa energía dentro del propio texto.
+     *
+     * @param value texto del efecto
+     * @return el texto con iconos
+     */
     private static Node effect(String value) {
         TextFlow flow = new TextFlow();
         flow.getStyleClass().add("detail-effect");
@@ -260,12 +343,23 @@ public final class CardDetailView {
         return flow;
     }
 
+    /**
+     * Trozo de texto de un efecto.
+     *
+     * @param value texto
+     * @return el nodo de texto
+     */
     private static Text run(String value) {
         Text t = new Text(value);
         t.getStyleClass().add("detail-effect-text");
         return t;
     }
 
+    /**
+     * Hueco que crece para empujar lo siguiente a la derecha de una fila.
+     *
+     * @return el hueco
+     */
     private static Region spacer() {
         Region r = new Region();
         HBox.setHgrow(r, Priority.ALWAYS);
@@ -275,6 +369,10 @@ public final class CardDetailView {
     /**
      * Icono de una energía (Imgs/&lt;Tipo&gt;.png). Si no hay imagen para ese tipo,
      * se dibuja un círculo con la inicial para que el coste siga viéndose.
+     *
+     * @param type tipo de energía, por ejemplo {@code "Fuego"}
+     * @param size ancho y alto del icono
+     * @return el icono
      */
     private static Node energy(String type, double size) {
         Optional<Image> image = ENERGY.computeIfAbsent(type, CardDetailView::loadEnergy);
@@ -296,6 +394,12 @@ public final class CardDetailView {
         return fallback;
     }
 
+    /**
+     * Carga el icono de una energía de los recursos.
+     *
+     * @param type tipo de energía
+     * @return la imagen, o vacío si no hay icono para ese tipo
+     */
     private static Optional<Image> loadEnergy(String type) {
         try (InputStream in = CardDetailView.class.getResourceAsStream(ICONS + type + ".png")) {
             return in == null ? Optional.empty() : Optional.of(new Image(in, 64, 64, true, true));

@@ -1,44 +1,73 @@
-# Datos del sitio
+# ============================================================
+#  Configuración del sitio de documentación de AllPoket
+#  Ver en local:   zensical serve   (o mkdocs serve)
+#  Generar site/:  zensical build   (o mkdocs build)
+# ============================================================
+
+# --- Datos del sitio ---
 site_name: AllPoket
-site_description: Aplicación de JavaFX para gestionar cartas de pokemon poket.
+site_description: Documentación de AllPoket, aplicación JavaFX para consultar cartas de Pokémon TCG Pocket y crear mazos
 site_author: Sergi
-copyright: IES La Vereda, 2026
+copyright: © 2026 Sergi – IES La Vereda
+
+# Enlaces del tipo pagina.html (y no carpeta/): así site/ se puede abrir
+# con doble clic y meter dentro de la aplicación como ayuda.
 use_directory_urls: false
 
-# Apariencia
+# --- Apariencia ---
 theme:
   name: material
-  language: es
-  palette:
-    - schema: default
+  language: es                 # textos del tema y del buscador en español
+  palette:                     # interruptor de modo claro / oscuro
+    - scheme: default
       primary: indigo
       toggle:
         icon: material/weather-night
-        name: Cambiar modo oscuro
-    - schema: sacale
+        name: Cambiar a modo oscuro
+    - scheme: slate
       primary: indigo
       toggle:
         icon: material/weather-sunny
-        name: Cambiar modo claro
+        name: Cambiar a modo claro
   features:
-    - navigation.tabs
-    - navigation.top
-    - search.suggest
-    - search.highlight
-    - content.code.copy
+    - navigation.tabs          # secciones principales como pestañas arriba
+    - navigation.top           # botón de volver arriba
+    - search.suggest           # sugerencias al escribir en el buscador
+    - search.highlight         # resalta la palabra buscada
+    - content.code.copy        # botón de copiar en los bloques de código
 
+# --- Menú (tabla de contenidos) ---
 nav:
   - Inicio: index.md
   - Usuario:
-      - Guia rapida: guia-rapida.md
-      - Manual: manual.md
+      - Guía rápida: guia-rapida.md
+      - Manual de usuario: manual-usuario.md
       - Preguntas frecuentes: faq.md
-  - Instalacion: instalacion.md
+  - Instalación: instalacion.md
   - Desarrollo:
-      - Arquitectura: arquitetura.md
-      - Referencia API: api/index.html
+      - Arquitectura: arquitectura.md
+      - Referencia API (Javadoc): apidocs/index.html
 
+# Mermaid incluido en el propio sitio (y no descargado de Internet), para que
+# los diagramas se vean también en la ayuda sin conexión.
+extra_javascript:
+  - javascripts/mermaid.min.js
+
+# --- Extensiones de Markdown ---
 markdown_extensions:
-  - admonition
-  - pymdownx.details
+  - admonition                 # cajas !!! note, !!! warning...
+  - pymdownx.details           # cajas plegables ???
+  - attr_list                  # atributos en imágenes: { width="500" }
+  - md_in_html
   - tables
+  - toc:
+      permalink: true          # enlace ¶ junto a cada título
+  - pymdownx.highlight         # colorear código
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:           # pestañas de contenido === "Windows"
+      alternate_style: true
+  - pymdownx.superfences:      # bloques anidados + diagramas Mermaid
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

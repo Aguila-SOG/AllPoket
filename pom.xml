@@ -7,6 +7,7 @@
     <groupId>es.vereda</groupId>
     <artifactId>allpoket</artifactId>
     <version>1.0.0</version>
+    <name>AllPoket</name>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -16,12 +17,14 @@
     </properties>
 
     <dependencies>
+        <!-- JUnit 5: pruebas unitarias (mvn test) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.14.4</version>
             <scope>test</scope>
         </dependency>
+        <!-- JavaFX: controles + FXML -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -32,6 +35,7 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+        <!-- Gson: leer y escribir JSON (API de TCGdex, caché y mazos) -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
@@ -40,6 +44,21 @@
     </dependencies>
 
     <build>
+        <resources>
+            <!-- Recursos normales: FXML, CSS e imágenes -->
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!--
+              Ayuda: el sitio de documentación ya generado (carpeta site/, con
+              mkdocs build o zensical build) se copia dentro de la aplicación
+              en la carpeta "ayuda". Lo abre el botón "?" y la tecla F1.
+            -->
+            <resource>
+                <directory>site</directory>
+                <targetPath>ayuda</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -54,6 +73,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
             </plugin>
+            <!-- Permite ejecutar con: mvn javafx:run -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
@@ -62,6 +82,7 @@
                     <mainClass>es.vereda.allpoket.App</mainClass>
                 </configuration>
             </plugin>
+            <!-- Documentación: mvn javadoc:javadoc -> target/reports/apidocs/index.html -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
@@ -69,6 +90,10 @@
                 <configuration>
                     <!-- Mostrar también lo private (los @FXML lo son) -->
                     <show>private</show>
+                    <!--
+                      Estas tres opciones generan el Javadoc como un proyecto sin módulos
+                      y evitan que el plugin intente leer un module-info.java.
+                    -->
                     <legacyMode>true</legacyMode>
                     <disableSourcepathUsage>true</disableSourcepathUsage>
                     <sourceFileExcludes>
@@ -77,11 +102,12 @@
                     <encoding>UTF-8</encoding>
                     <docencoding>UTF-8</docencoding>
                     <charset>UTF-8</charset>
+                    <!-- Avisar de todo salvo de comentarios que faltan -->
                     <doclint>all,-missing</doclint>
-                    <windowtitle>Gestidiantes - API</windowtitle>
-                    <doctitle>Gestidiantes - Referencia de la API</doctitle>
+                    <windowtitle>AllPoket - API</windowtitle>
+                    <doctitle>AllPoket - Referencia de la API</doctitle>
                     <links>
-                        <link>https://openjfx.io/javadoc/21/</link>;
+                        <link>https://openjfx.io/javadoc/21/</link>
                     </links>
                 </configuration>
             </plugin>

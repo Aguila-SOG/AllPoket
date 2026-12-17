@@ -39,6 +39,12 @@
 ??? question "¿Puedo usar AllPoket sin Internet?"
     Sí, después de la primera vez: las cartas se cargan desde la caché. Solo se verán las imágenes que ya se hayan mostrado alguna vez con conexión.
 
+??? question "¿Cómo abro la ayuda?"
+    Pulsa **F1** para abrir el apartado del manual de la pantalla que estás viendo, o el botón circular **?** de abajo a la derecha para elegir cualquier página de la documentación. Se abre en tu navegador y funciona sin Internet.
+
+??? question "Pulso F1 y aparece *No se pudo abrir la ayuda*."
+    La aplicación no encuentra la documentación generada. Si estás programando, genera el sitio con `mkdocs build` (o `zensical build`) y vuelve a compilar con Maven, que lo copia dentro de la aplicación (consulta [Arquitectura](arquitectura.md#ayuda-integrada)).
+
 ## Glosario
 
 | Término | Significado |

@@ -10,7 +10,11 @@ Aplicación JavaFX para consultar las cartas de Pokémon TCG Pocket y crear mazo
 | Instalación | [Instalación](docs/instalacion.md) |
 | Programadores | [Arquitectura](docs/arquitectura.md) y Referencia API (Javadoc) en `docs/apidocs/index.html` |
 
-Todo junto forma un sitio web con buscador:
+Todo junto forma un sitio web con buscador, que ya está generado en la carpeta `site/`
+(abre `site/index.html`). Ese mismo sitio es la ayuda de la aplicación: botón **?** abajo
+a la derecha, o **F1** para la ayuda de la pantalla actual.
+
+Para regenerarlo:
 
 ```bash
 pip install mkdocs-material   # o: pip install zensical

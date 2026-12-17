@@ -25,7 +25,7 @@ La aplicación sigue el patrón **MVVM** (Modelo – Vista – ViewModel). Cada 
 | `es.vereda.allpoket.repositories` | Acceso a datos | `TcgdexCardRepository` (API), `CachedCardRepository` (caché en disco), `JsonDeckRepository` (fichero de mazos) |
 | `es.vereda.allpoket.viewModels` | ViewModel | `AllPoketViewModel`: estado de todas las pantallas en propiedades observables y sus acciones |
 | `es.vereda.allpoket.controllers` | Vista | Controladores de los FXML: solo enlazan controles y reenvían acciones |
-| `es.vereda.allpoket.views` | Vista | Piezas dibujadas por código: `CardGraphics`, `CardDetailView`, e `ImageCache` (caché de imágenes) |
+| `es.vereda.allpoket.views` | Vista | Piezas dibujadas por código: `CardGraphics`, `CardDetailView`, `ImageCache` (caché de imágenes) y `HelpBrowser` (abre la ayuda) |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ Reglas que sigue el código:
 
 | Pantalla | FXML | Vista (controlador) | ViewModel |
 | --- | --- | --- | --- |
-| Marco de la ventana (cabecera y avisos) | `main-view.fxml` | `MainController` | `AllPoketViewModel` |
+| Marco de la ventana (cabecera, avisos y botón de ayuda) | `main-view.fxml` | `MainController` (+ `HelpBrowser`) | `AllPoketViewModel` |
 | Inicio | `home-view.fxml` | `HomeController` | — (no tiene datos) |
 | Cartas | `cards-view.fxml` | `CardsController` (+ `CardDetailView`) | `AllPoketViewModel` |
 | Lista de mazos | `deck-list-view.fxml` | `DeckListController` | `AllPoketViewModel` |
@@ -138,6 +138,35 @@ sequenceDiagram
 - `ImageCache` descarga cada imagen una sola vez (8 descargas a la vez como máximo) y la guarda en `~/.allpoket/cache/imagenes`.
 - Si cambian los datos que se guardan de cada carta, se cambia el nombre del fichero (`cartas-v3.json`) y todo se descarga de nuevo.
 
+## Ayuda integrada
+
+La documentación de esta web es también la ayuda de la aplicación:
+
+```mermaid
+flowchart LR
+    MD["docs/*.md<br/>+ docs/apidocs (Javadoc)"] -- "mkdocs build" --> S["site/"]
+    S -- "mvn compile<br/>(recurso del pom.xml)" --> C["target/classes/ayuda/"]
+    C --> H["HelpBrowser"]
+    MC["MainController<br/>botón ? y F1"] -- "open(página#ancla)" --> H
+    H -- "HostServices.showDocument" --> N(["Navegador"])
+```
+
+- `pom.xml` declara `site/` como recurso con `targetPath` `ayuda`, así que el sitio ya generado viaja dentro de la aplicación y funciona sin Internet. Por eso `site/` se sube al repositorio.
+- `MainController` recuerda en `currentHelpPage` el apartado del manual de la pantalla visible (lo fija `show(...)`), y registra **F1** como acelerador de la escena: funciona aunque el foco esté en un campo de texto.
+- `HelpBrowser` busca el sitio en el classpath (si la aplicación va en un `.jar`, lo extrae antes a `~/.allpoket/ayuda`) o, si no está, en `./site`.
+- Como los navegadores pierden el ancla (`#cartas`) de las direcciones `file:` que les pasa el sistema operativo, abre un HTML intermedio (`~/.allpoket/abrir-ayuda.html`) que redirige a la página con su ancla.
+- Mermaid va incluido en `docs/javascripts/mermaid.min.js` (en `extra_javascript` de `mkdocs.yml`) para que los diagramas se vean sin conexión.
+
+| Pantalla | Apartado que abre F1 |
+| --- | --- |
+| Inicio | `manual-usuario.html#inicio` |
+| Cartas | `manual-usuario.html#cartas` |
+| Lista de mazos | `manual-usuario.html#mazos-lista-de-mazos` |
+| Editor de mazos | `manual-usuario.html#mazos-editor` |
+
+!!! warning "Si cambias un título del manual"
+    Las anclas salen de los títulos del manual. Si cambias uno de esos títulos, actualiza también la constante correspondiente de `HelpBrowser`.
+
 ## Formato de los ficheros de datos
 
 `~/.allpoket/mazos.json` es una lista de mazos. Cada mazo guarda su nombre y sus cartas completas, con los mismos nombres de campo que los atributos de `Deck` y `Card` (que a su vez son los del JSON de TCGdex):
@@ -173,6 +202,7 @@ Las reglas del modelo (`Deck`, `DeckRegistry`) no dependen de JavaFX ni de fiche
 mvn javadoc:javadoc                         # 1. Javadoc -> target/reports/apidocs
 # 2. Copiar target/reports/apidocs a docs/apidocs
 zensical build                              # 3. Sitio completo -> site/   (o mkdocs build)
+mvn compile                                 # 4. Copia site/ dentro de la aplicación (ayuda)
 ```
 
 Para verlo en local mientras se edita: `zensical serve` (o `mkdocs serve`) y abrir `http://127.0.0.1:8000`.

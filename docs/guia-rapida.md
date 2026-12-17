@@ -2,6 +2,9 @@
 
 Tres tareas básicas para empezar a usar AllPoket en cinco minutos. Para el detalle de cada pantalla, consulta el [Manual de usuario](manual-usuario.md).
 
+!!! tip "Ayuda en cualquier momento"
+    Pulsa **F1** para abrir la ayuda de la pantalla en la que estás, o el botón circular **?** de abajo a la derecha para ver toda la documentación.
+
 !!! info "La primera vez tarda unos segundos"
     Al abrir AllPoket por primera vez se descargan todas las cartas de Internet. Mientras tanto la pantalla **Cartas** aparece vacía. Las siguientes veces se cargan desde el disco al momento.
 
@@ -34,7 +37,7 @@ Arriba a la derecha aparece el aviso *Mazo nombre creado.* y vuelves a la lista 
 
 ## 3. Borrar un mazo
 
-1. En la pantalla **Mazos**, pulsa la **papelera** roja de abajo a la derecha. Se vuelve amarilla y los mazos se marcan con un borde amarillo.
+1. En la pantalla **Mazos**, pulsa la **papelera** roja de abajo a la derecha (a la izquierda del botón de ayuda). Se vuelve amarilla y los mazos se marcan con un borde amarillo.
 2. Haz clic en el mazo que quieras borrar.
 3. Confirma con **Borrar**.
 

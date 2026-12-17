@@ -1,7 +1,7 @@
 # Generado por Maven (compilación y Javadoc)
 target/
-# Generado por Zensical/MkDocs
-site/
+# site/ (generado por Zensical/MkDocs) SÍ se sube: es la ayuda que se
+# copia dentro de la aplicación y se entrega ya generado.
 # Entorno virtual de Python
 .venv/
 # Nota: docs/apidocs/ SÍ se sube al repositorio, para que la Referencia API

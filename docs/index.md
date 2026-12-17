@@ -11,6 +11,7 @@
 - Ordenar las cartas por colección, número de Pokédex, rareza o tipo, de menor a mayor o al revés.
 - Consultar la ficha de una carta: PS, tipo, rareza, habilidades, ataques con su coste en energías, retirada, expansión e ilustrador.
 - Crear, editar y borrar mazos de hasta 20 cartas.
+- Abrir esta documentación desde la propia aplicación con el botón **?** o la tecla **F1**.
 
 Los mazos se guardan automáticamente al pulsar **Guardar**: no tienes que hacer nada más para conservarlos al cerrar la aplicación.
 

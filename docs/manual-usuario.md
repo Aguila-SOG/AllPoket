@@ -13,6 +13,32 @@ AllPoket tiene tres pantallas, a las que se llega con los botones de la barra ro
 
 El botón de la pantalla en la que estás aparece en negro.
 
+## Ayuda
+
+En todas las pantallas hay un botón circular negro con un **?** abajo a la derecha. Al pulsarlo se abre un menú con la documentación, que se muestra en tu navegador:
+
+| Opción del menú | Qué abre |
+| --- | --- |
+| **Ayuda de esta pantalla (F1)** | El apartado de este manual que explica la pantalla que estás viendo |
+| **Guía rápida** | La [Guía rápida](guia-rapida.md) |
+| **Manual de usuario** | Este manual |
+| **Preguntas frecuentes** | Las [Preguntas frecuentes](faq.md) |
+| **Instalación** | La página de [Instalación](instalacion.md) |
+| **Referencia API (Javadoc)** | La documentación del código, para programadores |
+| **Toda la documentación** | La página de inicio de la documentación |
+
+La tecla **F1** abre directamente la ayuda de la pantalla actual:
+
+| Pantalla que estás viendo | F1 abre |
+| --- | --- |
+| Inicio | [Inicio](#inicio) |
+| Cartas | [Cartas](#cartas) |
+| Mazos, lista de mazos | [Mazos: lista de mazos](#mazos-lista-de-mazos) |
+| Mazos, editor | [Mazos: editor](#mazos-editor) |
+
+!!! note "Funciona sin Internet"
+    La documentación va incluida dentro de la aplicación, así que la ayuda se abre aunque no tengas conexión.
+
 !!! tip "No pierdes tu sitio"
     Al cambiar de pantalla se conservan la búsqueda, el orden y la carta seleccionada. Puedes ir de **Cartas** a **Mazos** y volver sin empezar de nuevo.
 
@@ -80,7 +106,7 @@ Al pulsar **Mazos** aparece una ficha por cada mazo, tres por fila. Cada ficha m
 | --- | --- |
 | Ficha de un mazo | Abre el mazo en el [editor](#mazos-editor). Si pasas el ratón por encima, muestra cuántas cartas tiene, por ejemplo *(12/20)* |
 | Ficha **+** | Abre el editor vacío para [crear un mazo nuevo](#mazos-editor) |
-| Papelera (abajo a la derecha) | Activa o desactiva el [modo borrar](#borrar-un-mazo) |
+| Papelera (abajo a la derecha, junto al botón de ayuda) | Activa o desactiva el [modo borrar](#borrar-un-mazo) |
 
 Los mazos sin cartas muestran el texto *Mazo vacío*.
 

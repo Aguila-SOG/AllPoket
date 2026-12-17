@@ -48,6 +48,11 @@ nav:
       - Arquitectura: arquitectura.md
       - Referencia API (Javadoc): apidocs/index.html
 
+# Mermaid incluido en el propio sitio (y no descargado de Internet), para que
+# los diagramas se vean también en la ayuda sin conexión.
+extra_javascript:
+  - javascripts/mermaid.min.js
+
 # --- Extensiones de Markdown ---
 markdown_extensions:
   - admonition                 # cajas !!! note, !!! warning...

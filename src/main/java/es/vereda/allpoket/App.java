@@ -8,6 +8,7 @@ import es.vereda.allpoket.controllers.MainController;
 import es.vereda.allpoket.models.DeckRegistry;
 import es.vereda.allpoket.repositories.*;
 import es.vereda.allpoket.viewModels.AllPoketViewModel;
+import es.vereda.allpoket.views.HelpBrowser;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -40,6 +41,9 @@ public class App extends Application {
     /** ViewModel compartido; lo reciben todos los controladores. */
     private AllPoketViewModel vm;
 
+    /** Abre la documentación en el navegador; lo usa el marco de la ventana. */
+    private HelpBrowser help;
+
     /**
      * Construye las piezas, muestra la ventana principal y empieza a cargar
      * las cartas en segundo plano.
@@ -56,6 +60,7 @@ public class App extends Application {
                 new TcgdexCardRepository("es"), CachedCardRepository.defaultFolder());
         DeckRepository deckRepository = new JsonDeckRepository(JsonDeckRepository.defaultFile());
         vm = new AllPoketViewModel(registry, cardRepository, deckRepository);
+        help = new HelpBrowser(getHostServices()::showDocument);
 
         FXMLLoader loader = new FXMLLoader(App.class.getResource("/es/vereda/allpoket/views/main-view.fxml"));
         loader.setControllerFactory(this::createController);
@@ -80,7 +85,7 @@ public class App extends Application {
      * @throws IllegalArgumentException si la clase no es un controlador conocido
      */
     private Object createController(Class<?> type) {
-        if (type == MainController.class) return new MainController(vm, this::createController);
+        if (type == MainController.class) return new MainController(vm, this::createController, help);
         if (type == CardsController.class) return new CardsController(vm);
         if (type == DeckListController.class) return new DeckListController(vm);
         if (type == DecksController.class) return new DecksController(vm);

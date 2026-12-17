@@ -28,8 +28,16 @@
         </HBox>
     </top>
 
-    <!-- CENTRO: aquí se coloca la pantalla actual -->
+    <!-- CENTRO: aquí se coloca la pantalla actual; encima, el botón de ayuda abajo a la derecha -->
     <center>
-        <StackPane fx:id="content" />
+        <StackPane>
+            <StackPane fx:id="content" />
+            <!-- Ayuda: botón circular que abre el menú de la documentación (F1 = ayuda de la pantalla) -->
+            <Button fx:id="helpButton" styleClass="help-button" text="?" StackPane.alignment="BOTTOM_RIGHT">
+                <StackPane.margin>
+                    <Insets bottom="16.0" right="16.0" />
+                </StackPane.margin>
+            </Button>
+        </StackPane>
     </center>
 </BorderPane>

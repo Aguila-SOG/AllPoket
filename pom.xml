@@ -44,6 +44,21 @@
     </dependencies>
 
     <build>
+        <resources>
+            <!-- Recursos normales: FXML, CSS e imágenes -->
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!--
+              Ayuda: el sitio de documentación ya generado (carpeta site/, con
+              mkdocs build o zensical build) se copia dentro de la aplicación
+              en la carpeta "ayuda". Lo abre el botón "?" y la tecla F1.
+            -->
+            <resource>
+                <directory>site</directory>
+                <targetPath>ayuda</targetPath>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

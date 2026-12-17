@@ -317,3 +317,30 @@ StackPane > VBox > .label {
 }
 /* Texto de una noticia (debajo de la imagen): pasa a varias líneas si no cabe */
 .news-text { -fx-font-size: 14px; -fx-padding: 8 10 10 10; -fx-text-fill: -color-text; }
+
+/* ===================== AYUDA ===================== */
+/* Botón circular "?" abajo a la derecha (sobre todas las pantallas) */
+.help-button {
+    -button-bg: -color-dark;
+    -button-text: white;
+    -fx-background-radius: 28;
+    -fx-min-width: 56px;
+    -fx-min-height: 56px;
+    -fx-pref-width: 56px;
+    -fx-pref-height: 56px;
+    -fx-max-width: 56px;
+    -fx-max-height: 56px;
+    -fx-padding: 0;
+    -fx-font-size: 28px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 8, 0, 0, 2);
+}
+.help-button:hover { -button-bg: -color-red; }
+.help-button:armed { -button-bg: #7F1818; }
+/* Menú de la ayuda: sin heredar la letra grande del botón "?" */
+.help-button .context-menu,
+.help-menu {
+    -fx-font-size: 15px;
+    -fx-font-weight: normal;
+}
+.help-menu .menu-item:focused { -fx-background-color: -color-red; }
+.help-menu .menu-item:focused .label { -fx-text-fill: white; }
